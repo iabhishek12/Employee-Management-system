@@ -1,0 +1,9 @@
+@import "tailwindcss";
+body{
+  background-color: #eee;
+  color: rgb(38, 99, 173);
+}
+.btn{
+  background-color: #2663ad;
+  color: white;
+}
