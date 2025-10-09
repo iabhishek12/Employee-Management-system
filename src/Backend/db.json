@@ -1,8 +1,8 @@
 {
   "users": [
     {
-      "id": "badc",
-      "username": "abhi",
+      "id": "985a",
+      "username": "abhishek",
       "email": "abhisheksingh04it@gmail.com",
       "password": "123",
       "confirmPassword": "123",
@@ -23,11 +23,33 @@
       "gender": ""
     },
     {
-      "id": "82f2",
-      "username": "abhi",
+      "id": "ad13",
+      "username": "abhisfvdff",
       "email": "abhisheksingh04it@gmail.com",
       "password": "123",
       "confirmPassword": "123",
+      "emp_id": "1",
+      "isAuthenticated": false,
+      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
+      "address": {
+        "street": "",
+        "landmark": "",
+        "area": "",
+        "city": "",
+        "state": "",
+        "country": "",
+        "pincode": ""
+      },
+      "dob": "",
+      "mobile": "",
+      "gender": ""
+    },
+    {
+      "id": "213f",
+      "username": "abhi",
+      "email": "remamber1212@gmail.com",
+      "password": "1234",
+      "confirmPassword": "1234",
       "emp_id": "1",
       "isAuthenticated": false,
       "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",

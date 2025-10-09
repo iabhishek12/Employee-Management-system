@@ -1,6 +1,24 @@
-import React, { useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import toast from "react-hot-toast";
+import { AuthCOntextApi } from "../../Context/AuthContext";
+import axios from "axios";
+import { useNavigate } from "react-router-dom";
 const OtpValidation = () => {
+  
+const [timer, setTimer] = useState(60);
+
+useEffect(() => {
+  if (timer > 0) {
+    const interval = setInterval(() => {
+      setTimer((prev) => prev - 1); 
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }
+}, [timer]);
+
+  let {generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData}=useContext(AuthCOntextApi)
+console.log(generatedOtp)
   let initialstateOtp={
     box1:"",
     box2:"",
@@ -13,6 +31,7 @@ const OtpValidation = () => {
 let box1Ref=useRef();
 let box2Ref=useRef();
 let box3Ref=useRef();
+
 let box4Ref=useRef();
 
   let handleOtpchnage=(e,inpRef)=>{
@@ -25,10 +44,23 @@ let box4Ref=useRef();
        }
     }  }
 
-  let handlesubmit=(e)=>{
+  let handlesubmit=async(e)=>{
     e.preventDefault();
-    console.log("otp",otpValidate)
-    toast.success("otp submitted")
+    let userfinalotp=`${otpValidate.box1}${otpValidate.box2}${otpValidate.box3}${otpValidate.box4}`;
+
+
+try {
+      if(userfinalotp==generatedOtp){
+let res=await axios.post('http://localhost:5000/users',preregisteruserData);
+toast.success("registration done successfully")
+toast.success(`welcom ${preregisteruserData?.username}`)
+navigate("/login")
+    }else{
+      toast.error("otp not matching")
+    }
+} catch (error) {
+  toast.error(`${error?.message}`)
+}
   }
 
   let handleBackspace=(e,prevref)=>{
@@ -42,8 +74,7 @@ if(e.key=="Backspace" && e.target.value ==""){
         <header>
           <h1 className="text-2xl font-semibold text-center mb-2">OTP Validation</h1>
           <p>
-            We have sucessfully sent <span className="font-bold">OTP </span>to{" "}
-            {""} <span>email</span>
+            We have sucessfully sent <span className="font-bold">OTP </span>to{" "}<span>email</span>
           </p>
         </header>
         <main>
@@ -100,7 +131,7 @@ if(e.key=="Backspace" && e.target.value ==""){
         </main>
         <footer>
           <p>Didn't Received OTP</p>
-          <span>Resend otp in 00:00</span>
+          <span>Resend otp in {timer} </span>
         </footer>
       </article>
     </section>

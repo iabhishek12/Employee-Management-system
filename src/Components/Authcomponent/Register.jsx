@@ -5,8 +5,8 @@ import axios, { Axios } from "axios";
 import { AuthCOntextApi } from "../../Context/AuthContext";
 
 const Register = () => {
-  let navigate=useNavigate;
-let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp}=useContext(AuthCOntextApi);
+  let navigate=useNavigate();
+let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData}=useContext(AuthCOntextApi);
  let initialState = {
     username: "",
     email: "",
@@ -58,6 +58,7 @@ let generateotp=()=>{
 let genOtp=generateotp();
 setgeneratedOtp(genOtp);
 toast.success(`otp has sent to ${email}`)
+setpreregisteruserData(payLoad)
 navigate("/otp_validation")
 
       toast.success("registered Successfully");
