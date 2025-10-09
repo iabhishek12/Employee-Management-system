@@ -38,9 +38,9 @@ if(e.key=="Backspace" && e.target.value ==""){
   }
   return (
     <section className="h-[calc(100vh-70px)] w-[100%] flex justify-center items-center">
-      <article className="h-[400px] w-[450px] bg-white p-[20px] flex flex-col justify-evenly">
+      <article className="h-[400px] w-[380px] bg-white p-[20px] flex flex-col justify-evenly rounded-lg shadow-2xl">
         <header>
-          <h1 className="text-2xl font-semibold text-center">Otp Validation</h1>
+          <h1 className="text-2xl font-semibold text-center mb-2">OTP Validation</h1>
           <p>
             We have sucessfully sent <span className="font-bold">OTP </span>to{" "}
             {""} <span>email</span>
@@ -53,7 +53,7 @@ if(e.key=="Backspace" && e.target.value ==""){
               <input
                 type="tel"
                 maxLength={1}
-                className="h-[75px] w-[75px] rounded-lg border text-center text-5xl caret-transparent outline-none"
+                className="h-[70px] w-[70px] rounded-lg border text-center text-5xl caret-transparent outline-none"
                 onChange={(e)=>{handleOtpchnage(e,box2Ref)}}
                 name="box1"
                 value={box1}
@@ -63,7 +63,7 @@ if(e.key=="Backspace" && e.target.value ==""){
               <input
                 type="tel"
                 maxLength={1}
-                className="h-[75px] w-[75px] rounded-lg border text-center text-5xl caret-transparent outline-none"
+                className="h-[70px] w-[70px] rounded-lg border text-center text-5xl caret-transparent outline-none"
                onChange={(e)=>{handleOtpchnage(e,box3Ref)}}
                  name="box2"
                 value={box2}
@@ -73,7 +73,7 @@ if(e.key=="Backspace" && e.target.value ==""){
               <input
                  type="tel"
                 maxLength={1}
-                className="h-[75px] w-[75px] rounded-lg border text-center text-5xl caret-transparent outline-none"
+                className="h-[70px] w-[70px] rounded-lg border text-center text-5xl caret-transparent outline-none"
                 onChange={(e)=>{handleOtpchnage(e,box4Ref)}}
                  name="box3"
                 value={box3}
@@ -83,7 +83,7 @@ if(e.key=="Backspace" && e.target.value ==""){
               <input
                 type="tel"
                 maxLength={1}
-                className="h-[75px] w-[75px] rounded-lg border text-center text-5xl caret-transparent outline-none"
+                className="h-[70px] w-[70px] rounded-lg border text-center text-5xl caret-transparent outline-none"
                 onChange={handleOtpchnage}
                  name="box4"
                 value={box4}
