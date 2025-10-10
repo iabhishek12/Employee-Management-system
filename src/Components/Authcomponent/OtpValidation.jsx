@@ -6,13 +6,13 @@ import { useNavigate } from "react-router-dom";
 const OtpValidation = () => {
   
 const [timer, setTimer] = useState(60);
+let navigate=useNavigate();
 
 useEffect(() => {
   if (timer > 0) {
     const interval = setInterval(() => {
       setTimer((prev) => prev - 1); 
     }, 1000);
-
     return () => clearInterval(interval);
   }
 }, [timer]);
@@ -50,7 +50,7 @@ let box4Ref=useRef();
 
 
 try {
-      if(userfinalotp==generatedOtp){
+      if(userfinalotp ==generatedOtp){ 
 let res=await axios.post('http://localhost:5000/users',preregisteruserData);
 toast.success("registration done successfully")
 toast.success(`welcom ${preregisteruserData?.username}`)

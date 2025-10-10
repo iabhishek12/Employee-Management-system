@@ -6,7 +6,8 @@ import { AuthCOntextApi } from "../../Context/AuthContext";
 
 const Register = () => {
   let navigate=useNavigate();
-let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData}=useContext(AuthCOntextApi);
+let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData,allUsers}=useContext(AuthCOntextApi);
+console.log("register comp",allUsers)
  let initialState = {
     username: "",
     email: "",
@@ -55,17 +56,36 @@ let generateotp=()=>{
       // let resp = await axios.post("http://localhost:5000/users", payLoad);
       // console.log(resp);
 
-let genOtp=generateotp();
+let isUser=allUsers?.find((el)=>{
+  return el.email==email;
+})
+if(!isUser){
+  let genOtp=generateotp();
 setgeneratedOtp(genOtp);
 toast.success(`otp has sent to ${email}`)
 setpreregisteruserData(payLoad)
 navigate("/otp_validation")
-
       toast.success("registered Successfully");
     } else {
-      toast.error("Please match the Password");
+      toast.error("user already exist");
     }
-  };
+  }else{
+    toast.error("match password")
+  }
+}
+
+
+// let genOtp=generateotp();
+// setgeneratedOtp(genOtp);
+// toast.success(`otp has sent to ${email}`)
+// setpreregisteruserData(payLoad)
+// navigate("/otp_validation")
+
+//       toast.success("registered Successfully");
+//     } else {
+//       toast.error("Please match the Password");
+//     }
+//   };
  
    return (
      <section className="h-[90vh] w-[100vw] flex justify-center items-center ">
