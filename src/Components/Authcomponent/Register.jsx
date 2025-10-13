@@ -6,7 +6,7 @@ import { AuthCOntextApi } from "../../Context/AuthContext";
 
 const Register = () => {
   let navigate=useNavigate();
-let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData,allUsers}=useContext(AuthCOntextApi);
+let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData,allUsers,whichvalidation, setwhichvalidation}=useContext(AuthCOntextApi);
 console.log("register comp",allUsers)
  let initialState = {
     username: "",
@@ -64,6 +64,7 @@ if(!isUser){
 setgeneratedOtp(genOtp);
 toast.success(`otp has sent to ${email}`)
 setpreregisteruserData(payLoad)
+setwhichvalidation("registerValidation");
 navigate("/otp_validation")
       toast.success("registered Successfully");
     } else {
@@ -74,19 +75,6 @@ navigate("/otp_validation")
   }
 }
 
-
-// let genOtp=generateotp();
-// setgeneratedOtp(genOtp);
-// toast.success(`otp has sent to ${email}`)
-// setpreregisteruserData(payLoad)
-// navigate("/otp_validation")
-
-//       toast.success("registered Successfully");
-//     } else {
-//       toast.error("Please match the Password");
-//     }
-//   };
- 
    return (
      <section className="h-[90vh] w-[100vw] flex justify-center items-center ">
        <article className=" w-[400px] bg-white shadow-md rounded-md p-[20px]">
@@ -107,6 +95,7 @@ navigate("/otp_validation")
                  onChange={handleInputChange}
                  name="username"
                  value={username}
+                 required
                />
              </div>
              <div className="flex gap-1 flex-col">
@@ -117,6 +106,7 @@ navigate("/otp_validation")
                  onChange={handleInputChange}
                  name="email"
                  value={email}
+                 required
                />
              </div>
              <div className="flex gap-1 flex-col">
@@ -127,6 +117,7 @@ navigate("/otp_validation")
                  onChange={handleInputChange}
                  name="password"
                  value={password}
+                 required
                />
              </div>
              <div className="flex gap-1 flex-col">
@@ -137,6 +128,7 @@ navigate("/otp_validation")
                  onChange={handleInputChange}
                  name="confirmPassword"
                  value={confirmPassword}
+                 required
                />
              </div>
  

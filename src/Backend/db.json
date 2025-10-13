@@ -146,6 +146,40 @@
     },
     {
       "id": "82ed"
+    },
+    {
+      "id": "ea80"
+    },
+    {
+      "id": "2b1c"
+    },
+    {
+      "id": "0b50",
+      "username": "abhish",
+      "email": "abhisheksingh044it@gmail.com",
+      "password": "1234",
+      "confirmPassword": "1234",
+      "emp_id": "1",
+      "isAuthenticated": false,
+      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
+      "address": {
+        "street": "",
+        "landmark": "",
+        "area": "",
+        "city": "",
+        "state": "",
+        "country": "",
+        "pincode": ""
+      },
+      "dob": "",
+      "mobile": "",
+      "gender": ""
+    },
+    {
+      "id": "76f4"
+    },
+    {
+      "id": "4bf4"
     }
   ]
 }

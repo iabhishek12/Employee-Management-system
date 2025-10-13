@@ -5,10 +5,11 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 const OtpValidation = () => {
   
-const [timer, setTimer] = useState(60);
+const [timer, setTimer] = useState(10);
 let navigate=useNavigate();
 
 useEffect(() => {
+
   if (timer > 0) {
     const interval = setInterval(() => {
       setTimer((prev) => prev - 1); 
@@ -17,8 +18,15 @@ useEffect(() => {
   }
 }, [timer]);
 
-  let {generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData}=useContext(AuthCOntextApi)
+  let {generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData,whichvalidation, setwhichvalidation}=useContext(AuthCOntextApi)
 console.log(generatedOtp)
+
+if(whichvalidation=="registerValidation"){
+toast.success("registed otp")
+}else if(whichvalidation=="resetValidation"){
+toast.success("reset otp")
+}
+
   let initialstateOtp={
     box1:"",
     box2:"",
@@ -45,12 +53,16 @@ let box4Ref=useRef();
     }  }
 
   let handlesubmit=async(e)=>{
+
     e.preventDefault();
     let userfinalotp=`${otpValidate.box1}${otpValidate.box2}${otpValidate.box3}${otpValidate.box4}`;
-
+if (userfinalotp.length !== 4) {
+    toast.error("Please enter the complete 4-digit OTP.");
+    return;
+  }
 
 try {
-      if(userfinalotp ==generatedOtp){ 
+      if(userfinalotp == generatedOtp){ 
 let res=await axios.post('http://localhost:5000/users',preregisteruserData);
 toast.success("registration done successfully")
 toast.success(`welcom ${preregisteruserData?.username}`)
@@ -89,7 +101,9 @@ if(e.key=="Backspace" && e.target.value ==""){
                 name="box1"
                 value={box1}
                 ref={box1Ref}
-                onKeyDown={(e)=>{handleBackspace(e,box4Ref)}}
+                // onKeyDown={(e)=>{handleBackspace(e,box4Ref)}}
+                onKeyDown={(e)=>{handleBackspace(e,box1Ref)}}
+
               />
               <input
                 type="tel"

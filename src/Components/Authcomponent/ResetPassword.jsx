@@ -1,6 +1,7 @@
-import React from 'react'
+import React, { useState } from 'react'
 import { NavLink } from 'react-router-dom'
 const ResetPassword = () => {
+  const [resetdata, setresetdata] = useState(null)
   return (
 <section className='h-[90vh] w-[100vw] flex justify-center items-center '>
       <article className='h-[450px] w-[400px] bg-white rounder-md shadow-md rounded-lg flex flex-col justify-center'>
