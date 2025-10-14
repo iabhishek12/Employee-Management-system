@@ -7,7 +7,7 @@ import { AuthCOntextApi } from "../../Context/AuthContext";
 const Register = () => {
   let navigate=useNavigate();
 let{generatedOtp,setgeneratedOtp,UserOtp,setUserOtp,preregisteruserData, setpreregisteruserData,allUsers,whichvalidation, setwhichvalidation}=useContext(AuthCOntextApi);
-console.log("register comp",allUsers)
+// console.log("register comp",allUsers)
  let initialState = {
     username: "",
     email: "",

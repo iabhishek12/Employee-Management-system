@@ -1,4 +1,3 @@
-
 import axios from "axios";
 import React, { useContext, useState } from "react";
 import toast from "react-hot-toast";
@@ -6,7 +5,7 @@ import { NavLink, useNavigate } from "react-router-dom";
 import { AuthCOntextApi } from "../../Context/AuthContext";
 
 const Login = () => {
-  let { allUsers } = useContext(AuthCOntextApi);
+  let { allUsers, isAuthuser, setisAuthuser } = useContext(AuthCOntextApi);
   let navigate = useNavigate();
   const initialState = {
     email: "",
@@ -17,7 +16,8 @@ const Login = () => {
   const { email, password } = loginData;
 
   const handleInputChange = (e) => {
-    const { name, value } = e.target;
+    let name = e.target.name;
+    let value = e.target.value;
     setLoginData({ ...loginData, [name]: value });
   };
 
@@ -25,22 +25,26 @@ const Login = () => {
     e.preventDefault();
 
     try {
-      // const { data } = await axios.get("http://localhost:5000/users");
+      let userdata = allUsers?.find((el) => {
+        console.log(email);
 
-      const user = allUsers?.find((u) => u.email === email);
+        return el.email == email;
+      });
 
-      if (!user) {
-        toast.error("User not found!");
-      }
-      if (user.email == email && user.password === password) {
-        toast.success("Login successful!");
-        console.log(" User logged in:", user);
+      console.log(userdata);
+      console.log(email);
+
+      if (userdata?.email == email && userdata.password == password) {
+        toast.success("Logged in succussfully");
+        setisAuthuser(userdata);
+        window.localStorage.setItem("USERID", userdata?.id);
+
         navigate("/");
       } else {
-        toast.error("Invalid password!");
+        toast.error("Invalid credentials try again");
       }
-    } catch (error) {
-      toast.error("Something went wrong: " + error.message);
+    } catch (err) {
+      toast.error(err?.message);
     }
   };
 

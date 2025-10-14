@@ -1,18 +1,28 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import { NavLink } from 'react-router-dom'
+import { AuthCOntextApi } from '../../Context/AuthContext'
 
 const NavMenu = () => {
+  let {isAuthuser}=useContext(AuthCOntextApi)
   return (
-    <ul className='flex gap-4'>
+  <ul className="flex gap-4 ">
       <li>
-        <NavLink to={"/"}>Home </NavLink>
+        <NavLink to={"/"}>Home</NavLink>
       </li>
       <li>
-        <NavLink to={"/contact"}>Contact us </NavLink>
+        <NavLink to={"/contact"}>ContactUs</NavLink>
       </li>
       <li>
-        <NavLink to={"/services"}>services </NavLink>
+        <NavLink to={"/services"}>Services</NavLink>
       </li>
+
+      {isAuthuser?.role == "admin" && (
+        <li>
+          <NavLink to={"/admin"} className={"font-bold"}>
+            Admin
+          </NavLink>
+        </li>
+      )}
     </ul>
   )
 }

@@ -7,28 +7,7 @@
       "password": "123",
       "confirmPassword": "123",
       "emp_id": "1",
-      "isAuthenticated": false,
-      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
-      "address": {
-        "street": "",
-        "landmark": "",
-        "area": "",
-        "city": "",
-        "state": "",
-        "country": "",
-        "pincode": ""
-      },
-      "dob": "",
-      "mobile": "",
-      "gender": ""
-    },
-    {
-      "id": "ad13",
-      "username": "abhisfvdff",
-      "email": "abhisheksingh04it@gmail.com",
-      "password": "123",
-      "confirmPassword": "123",
-      "emp_id": "1",
+      "role": "admin",
       "isAuthenticated": false,
       "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
       "address": {
@@ -51,6 +30,7 @@
       "password": "1234",
       "confirmPassword": "1234",
       "emp_id": "1",
+      "role": "user",
       "isAuthenticated": false,
       "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
       "address": {
@@ -67,11 +47,34 @@
       "gender": ""
     },
     {
-      "id": "3156",
-      "username": "abhishek",
-      "email": "abhisheksingh04it@gmail.com",
-      "password": "123",
-      "confirmPassword": "123",
+      "id": "5b94",
+      "username": "ayush",
+      "email": "ayush@gmail.com",
+      "password": "ayush",
+      "confirmPassword": "ayush",
+      "emp_id": "1",
+      "role": "user",
+      "isAuthenticated": false,
+      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
+      "address": {
+        "street": "",
+        "landmark": "",
+        "area": "",
+        "city": "",
+        "state": "",
+        "country": "",
+        "pincode": ""
+      },
+      "dob": "",
+      "mobile": "",
+      "gender": ""
+    },
+    {
+      "id": "2aa3",
+      "username": "abhi",
+      "email": "abhi12@gmail.com",
+      "password": "123456",
+      "confirmPassword": "123456",
       "emp_id": "1",
       "isAuthenticated": false,
       "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
@@ -87,99 +90,6 @@
       "dob": "",
       "mobile": "",
       "gender": ""
-    },
-    {
-      "id": "5355",
-      "username": "abhishek",
-      "email": "abhisheksingh04it@gmail.com",
-      "password": "123",
-      "confirmPassword": "123",
-      "emp_id": "1",
-      "isAuthenticated": false,
-      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
-      "address": {
-        "street": "",
-        "landmark": "",
-        "area": "",
-        "city": "",
-        "state": "",
-        "country": "",
-        "pincode": ""
-      },
-      "dob": "",
-      "mobile": "",
-      "gender": ""
-    },
-    {
-      "id": "cb18",
-      "username": "abhishek",
-      "email": "abhisheksingh04it@gmail.com",
-      "password": "123",
-      "confirmPassword": "123",
-      "emp_id": "1",
-      "isAuthenticated": false,
-      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
-      "address": {
-        "street": "",
-        "landmark": "",
-        "area": "",
-        "city": "",
-        "state": "",
-        "country": "",
-        "pincode": ""
-      },
-      "dob": "",
-      "mobile": "",
-      "gender": ""
-    },
-    {
-      "id": "ab16"
-    },
-    {
-      "id": "5058"
-    },
-    {
-      "id": "88df"
-    },
-    {
-      "id": "3bb9"
-    },
-    {
-      "id": "82ed"
-    },
-    {
-      "id": "ea80"
-    },
-    {
-      "id": "2b1c"
-    },
-    {
-      "id": "0b50",
-      "username": "abhish",
-      "email": "abhisheksingh044it@gmail.com",
-      "password": "1234",
-      "confirmPassword": "1234",
-      "emp_id": "1",
-      "isAuthenticated": false,
-      "userImage": "https://img.freepik.com/free-vector/blue-circle-with-white-user_78370-4707.jpg",
-      "address": {
-        "street": "",
-        "landmark": "",
-        "area": "",
-        "city": "",
-        "state": "",
-        "country": "",
-        "pincode": ""
-      },
-      "dob": "",
-      "mobile": "",
-      "gender": ""
-    },
-    {
-      "id": "76f4"
-    },
-    {
-      "id": "4bf4"
     }
   ]
 }
